@@ -1,0 +1,98 @@
+{% extends "base_public.html" %}
+{% block title %}Business gifting for teams and clients{% endblock %}
+{% block content %}
+<section class="gift-catalog-hero">
+  <span class="gift-eyebrow">THOUGHTFUL GESTURES, MADE FOR BUSINESS</span>
+  <h1>Gifting that makes<br><em>work feel more human.</em></h1>
+  <p>Recognise your team, thank a valued client or make an event feel considered. Tell us what you’re planning and we’ll help shape gift ideas around your people, timing and budget.</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+    <a class="btn gift-button" href="{% url 'storefront:contact' %}?occasion=corporate">Request a business quote <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+    <a class="btn gift-button-outline" href="{% url 'storefront:how_it_works' %}">How planning works</a>
+  </div>
+</section>
+
+<section class="gift-value-strip" aria-label="Business gifting planning">
+  <article class="gift-value-item">
+    <span class="gift-value-icon"><i class="bi bi-card-checklist" aria-hidden="true"></i></span>
+    <div><h2>Built around your brief</h2><p>Share the occasion, audience and budget; we’ll discuss suitable options with you.</p></div>
+  </article>
+  <article class="gift-value-item">
+    <span class="gift-value-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></span>
+    <div><h2>Clear before you commit</h2><p>We’ll confirm the proposed gifts, pricing and availability before anything is booked.</p></div>
+  </article>
+  <article class="gift-value-item">
+    <span class="gift-value-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+    <div><h2>Delivery details discussed</h2><p>Tell us the date and delivery area so we can check what can be arranged.</p></div>
+  </article>
+</section>
+
+<section class="gift-intro" aria-labelledby="business-occasions-title">
+  <span class="gift-eyebrow">A THOUGHTFUL WAY TO SAY THANK YOU</span>
+  <h2 id="business-occasions-title">For the moments that matter at work.</h2>
+  <p>From one meaningful gesture to a larger gifting brief, start with the people you want to appreciate.</p>
+</section>
+
+<section class="gift-catalog-grid" aria-label="Business gifting occasions">
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">YOUR TEAM</span>
+    <h2>Employee appreciation</h2>
+    <p>Mark work anniversaries, milestones, festive seasons or a job well done with a thoughtful gift.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=corporate">Plan team gifts <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-handshake" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">YOUR CLIENTS &amp; PARTNERS</span>
+    <h2>Client thank-yous</h2>
+    <p>Recognise a valued relationship with a considered gift shaped around the recipient and occasion.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=corporate">Discuss client gifts <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">YOUR EVENT</span>
+    <h2>Event &amp; seasonal gifting</h2>
+    <p>Explore welcome gifts, event keepsakes or seasonal packages for the people attending or supporting your business.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=corporate">Plan event gifting <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+</section>
+
+<section class="gift-process" aria-label="Business gifting enquiry process">
+  <div class="gift-process-heading">
+    <span class="gift-eyebrow">A CLEAR, PERSONAL PROCESS</span>
+    <h2>From your brief to a considered gift.</h2>
+    <p>No fixed packages or prices are assumed. We’ll discuss your requirements and confirm the details with you first.</p>
+  </div>
+  <ol class="gift-steps">
+    <li><span>01</span><div><h3>Share your brief</h3><p>Tell us the number of recipients, occasion, preferred date, delivery area and budget range.</p></div></li>
+    <li><span>02</span><div><h3>Review the options</h3><p>We’ll talk through gift ideas and check pricing, availability and delivery requirements.</p></div></li>
+    <li><span>03</span><div><h3>Confirm the plan</h3><p>Once you approve the proposed details, we can confirm what has been arranged.</p></div></li>
+  </ol>
+</section>
+
+<section class="gift-faq" aria-labelledby="business-faq-title">
+  <span class="gift-eyebrow">GOOD TO KNOW</span>
+  <h2 id="business-faq-title">Business gifting questions.</h2>
+  <details>
+    <summary>Is there a minimum order or fixed package price?</summary>
+    <p>We don’t publish a minimum order or fixed business-gifting price. Share the scale and budget you have in mind and we’ll confirm what options are available.</p>
+  </details>
+  <details>
+    <summary>Can you deliver gifts to multiple recipients?</summary>
+    <p>Include the number of recipients and delivery locations in your enquiry. We’ll confirm whether the requested delivery plan can be arranged and any related costs.</p>
+  </details>
+  <details>
+    <summary>How do I request a quote?</summary>
+    <p>Use the enquiry form and select corporate gifting. Include your recipient count, occasion, delivery timing, area and budget range so we can respond with relevant options.</p>
+  </details>
+</section>
+
+<section class="gift-cta" aria-labelledby="business-cta-title">
+  <div class="gift-cta-decoration" aria-hidden="true"><i class="bi bi-briefcase-heart"></i></div>
+  <div>
+    <span class="gift-eyebrow">LET’S TALK ABOUT YOUR BRIEF</span>
+    <h2 id="business-cta-title">Make appreciation part of your business.</h2>
+    <p>Tell us who you’re celebrating and what you have in mind. We’ll take it from there together.</p>
+  </div>
+  <a class="btn gift-button" href="{% url 'storefront:contact' %}?occasion=corporate">Start a business enquiry</a>
+</section>
+{% endblock %}

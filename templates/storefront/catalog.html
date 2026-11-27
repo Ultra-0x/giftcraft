@@ -1,0 +1,93 @@
+{% extends "base_public.html" %}
+{% block title %}Surprise packages for every occasion{% endblock %}
+{% block content %}
+<section class="gift-catalog-hero">
+  <span class="gift-eyebrow">THE GOOD SURPRISE GUIDE</span>
+  <h1>Find a little something<br><em>for their big moment.</em></h1>
+  <p>Every GIFT CRAFT surprise starts with your person and your idea. Explore a few ways to make their day, then tell us what you have in mind. We’ll confirm what’s possible and the cost before you decide.</p>
+</section>
+<section class="gift-catalog-grid" aria-label="Gift Craft surprise packages">
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-balloon-heart" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">BIRTHDAYS</span>
+    <h2>Birthday doorstep drop</h2>
+    <p>A happy birthday delivery with a handpicked gift, a personal note and a little “surprise!” at the door.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=birthday">Plan a birthday <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-gift" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">BIRTHDAYS</span>
+    <h2>Birthday gift box</h2>
+    <p>A custom-curated box of their favourite little things, wrapped up and delivered with love.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=birthday">Create a gift box <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-hearts" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">WEDDINGS</span>
+    <h2>Wedding morning surprise</h2>
+    <p>A thoughtful wedding-day delivery for the bride, groom or happy couple as they get ready to say “I do”.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=wedding">Plan a wedding gift <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-flower2" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">WEDDINGS</span>
+    <h2>Bridal party thank-yous</h2>
+    <p>Personalised thank-you gifts to let your favourite people know how much it meant to have them by your side.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=wedding">Thank your wedding party <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-calendar-heart" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">ANNIVERSARIES</span>
+    <h2>A little more love</h2>
+    <p>Mark another year together with a meaningful gift, a sweet delivery or a surprise made just for two.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=anniversary">Celebrate an anniversary <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">HOLIDAYS &amp; SEASONS</span>
+    <h2>Festive surprise box</h2>
+    <p>Seasonal gift deliveries for Valentine’s Day, Christmas, Eid, Easter, Mother’s Day, Father’s Day, New Year and more.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=holiday">Plan a holiday surprise <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-gem" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">PROPOSALS</span>
+    <h2>A moment to remember</h2>
+    <p>Help set the scene for your big question with a personal touch and a lovely surprise delivery.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=proposal">Plan the moment <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">MILESTONES</span>
+    <h2>Big wins, big smiles</h2>
+    <p>Celebrate graduations, new beginnings, promotions and all the hard-earned reasons to say “you did it”.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=milestone">Celebrate a milestone <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-balloon" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">NEW ARRIVALS</span>
+    <h2>Baby welcome bundle</h2>
+    <p>Share a warm welcome with new parents through a thoughtful little gift for baby or the whole family.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=baby_shower">Welcome the new arrival <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-flower1" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">CARE PACKAGES</span>
+    <h2>A little pick-me-up</h2>
+    <p>Send a get-well-soon, thinking-of-you or just-because parcel to remind someone they’re cared for.</p>
+    <a href="{% url 'storefront:contact' %}?occasion=care">Send a little love <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="gift-catalog-card">
+    <span class="gift-catalog-icon"><i class="bi bi-briefcase-heart" aria-hidden="true"></i></span>
+    <span class="gift-eyebrow">FOR TEAMS &amp; CLIENTS</span>
+    <h2>Corporate gifting</h2>
+    <p>Make employees, clients and partners feel appreciated with considered gifts and coordinated delivery.</p>
+    <a href="{% url 'storefront:business_gifting' %}">Explore business gifting <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+  </article>
+</section>
+<section class="gift-catalog-note">
+  <i class="bi bi-sparkle" aria-hidden="true"></i>
+  <div><h2>Have something else in mind?</h2><p>We love a creative brief. Tell us the occasion, your budget and the feeling you want to create; we’ll explore the possibilities with you.</p></div>
+  <a class="btn gift-button" href="{% url 'storefront:contact' %}?occasion=other">Share your idea</a>
+</section>
+{% endblock %}

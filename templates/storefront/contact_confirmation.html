@@ -1,0 +1,56 @@
+{% extends "base_public.html" %}
+{% block title %}Review your enquiry{% endblock %}
+{% block content %}
+<section class="gift-catalog-hero" aria-labelledby="confirmation-title">
+  <span class="gift-eyebrow">ONE LAST STEP</span>
+  <h1 id="confirmation-title">Your enquiry is<br><em>ready to send.</em></h1>
+  <p>Review the details below, then continue to WhatsApp to send your request to our team.</p>
+</section>
+
+<section class="gift-contact" aria-labelledby="request-summary-title">
+  <div class="gift-contact-copy">
+    <span class="gift-eyebrow">WHAT HAPPENS NEXT</span>
+    <h2>Review and send your request.</h2>
+    <p>WhatsApp will open with your message prepared. GIFT CRAFT will receive it only after you tap Send there.</p>
+    <div class="gift-contact-note" role="status">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      Your enquiry has not been sent yet.
+    </div>
+    {% if site_phone %}
+    <div class="mt-4">
+      <a class="gift-contact-phone" href="tel:{{ site_phone }}">
+        <i class="bi bi-telephone me-2" aria-hidden="true"></i>{{ site_phone }}
+      </a>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="gift-contact-form">
+    <h2 id="request-summary-title">Review your request</h2>
+    <dl class="row mt-3">
+      <dt class="col-sm-4">Your name</dt><dd class="col-sm-8">{{ contact_summary.name }}</dd>
+      <dt class="col-sm-4">Phone / WhatsApp</dt><dd class="col-sm-8">{{ contact_summary.phone }}</dd>
+      <dt class="col-sm-4">Occasion</dt><dd class="col-sm-8">{{ contact_summary.request_type }}</dd>
+      {% if contact_summary.recipient_name %}
+      <dt class="col-sm-4">Recipient</dt><dd class="col-sm-8">{{ contact_summary.recipient_name }}</dd>
+      {% endif %}
+      {% if contact_summary.preferred_date %}
+      <dt class="col-sm-4">Preferred date</dt>
+      <dd class="col-sm-8">{{ contact_summary.preferred_date|date:"F j, Y" }}</dd>
+      {% endif %}
+      {% if contact_summary.delivery_area %}
+      <dt class="col-sm-4">Delivery area</dt><dd class="col-sm-8">{{ contact_summary.delivery_area }}</dd>
+      {% endif %}
+      {% if contact_summary.budget %}
+      <dt class="col-sm-4">Approximate budget</dt><dd class="col-sm-8">{{ contact_summary.budget }}</dd>
+      {% endif %}
+      <dt class="col-sm-4">Your message</dt><dd class="col-sm-8">{{ contact_summary.message }}</dd>
+    </dl>
+    <a class="btn gift-button w-100" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+      <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Continue to WhatsApp
+    </a>
+    <a class="btn gift-button-outline w-100 mt-2" href="{% url 'storefront:contact' %}">Start a new request</a>
+    <p class="gift-form-hint">We’ll confirm availability, delivery details and the final price with you before anything is booked.</p>
+  </div>
+</section>
+{% endblock %}

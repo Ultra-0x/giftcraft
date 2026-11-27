@@ -1,0 +1,67 @@
+{% extends "base_public.html" %}
+{% block title %}How surprise planning works{% endblock %}
+{% block content %}
+<section class="gift-catalog-hero">
+  <span class="gift-eyebrow">EASY AS ONE, TWO, SURPRISE</span>
+  <h1>A thoughtful plan.<br><em>A lovely little moment.</em></h1>
+  <p>We make it simple to put together a surprise that feels personal, suits your budget and arrives at just the right moment.</p>
+</section>
+
+<section class="gift-process" aria-label="Our three-step surprise planning process">
+  <div class="gift-process-heading">
+    <span class="gift-eyebrow">YOUR IDEA, OUR LITTLE BIT OF MAGIC</span>
+    <h2>Three simple steps to a happy “wow!”</h2>
+    <p>Whether you have every detail figured out or just a tiny spark of an idea, we’ll help you bring it together.</p>
+  </div>
+  <ol class="gift-steps">
+    <li><span>01</span><div><h3>Tell us the occasion</h3><p>Share who you’re surprising, what you’re celebrating, your preferred date and delivery area.</p></div></li>
+    <li><span>02</span><div><h3>Choose a thoughtful plan</h3><p>We’ll discuss gift ideas, personal touches and options that fit the budget you have in mind.</p></div></li>
+    <li><span>03</span><div><h3>Confirm and deliver</h3><p>Once you approve the plan and price, we’ll coordinate the package and delivery details with you.</p></div></li>
+  </ol>
+</section>
+
+<section class="gift-more-occasions" aria-labelledby="planning-details-title">
+  <div>
+    <span class="gift-eyebrow">A FEW HELPFUL DETAILS</span>
+    <h2 id="planning-details-title">A little information goes a long way.</h2>
+  </div>
+  <div class="gift-occasion-tags">
+    <span><i class="bi bi-calendar-heart" aria-hidden="true"></i> Occasion and date</span>
+    <span><i class="bi bi-person-heart" aria-hidden="true"></i> Who it’s for</span>
+    <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Delivery area</span>
+    <span><i class="bi bi-wallet2" aria-hidden="true"></i> Your budget</span>
+    <span><i class="bi bi-stars" aria-hidden="true"></i> Your personal touches</span>
+  </div>
+</section>
+
+<section class="gift-faq" aria-labelledby="gift-faq-title">
+  <span class="gift-eyebrow">GOOD TO KNOW</span>
+  <h2 id="gift-faq-title">A few common questions.</h2>
+  <details>
+    <summary>Are the packages shown on the site fixed-price?</summary>
+    <p>They’re starting ideas rather than fixed-price products. The final options and price depend on your preferences and delivery details, and we’ll confirm them with you before booking.</p>
+  </details>
+  <details>
+    <summary>Can I personalise a surprise?</summary>
+    <p>Yes, tell us about the recipient, their interests and any personal touches you have in mind. We’ll discuss what can be arranged for your package.</p>
+  </details>
+  <details>
+    <summary>How do I know if delivery is available?</summary>
+    <p>Include your preferred date and delivery area in your enquiry. We’ll check availability and any delivery costs with you before you decide.</p>
+  </details>
+  <details>
+    <summary>What if my occasion isn’t listed?</summary>
+    <p>Get in touch with your idea. The listed packages are examples, and we’re happy to discuss other occasions and thoughtful gift deliveries.</p>
+  </details>
+</section>
+
+<section class="gift-cta" aria-labelledby="planning-cta-title">
+  <div class="gift-cta-decoration" aria-hidden="true"><i class="bi bi-gift"></i></div>
+  <div>
+    <span class="gift-eyebrow">READY WHEN YOU ARE</span>
+    <h2 id="planning-cta-title">Let’s make their day.</h2>
+    <p>Tell us what you’re celebrating and we’ll help you explore a thoughtful option.</p>
+  </div>
+  <a class="btn gift-button" href="{% url 'storefront:contact' %}">Start planning <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+</section>
+{% endblock %}

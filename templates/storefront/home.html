@@ -1,0 +1,184 @@
+{% extends "base_public.html" %}
+{% load static %}
+{% block title %}Thoughtful surprises, beautifully delivered{% endblock %}
+{% block content %}
+<section class="gift-hero" aria-labelledby="gift-hero-title">
+  <div class="gift-hero-copy">
+    <span class="gift-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> MAKE THEIR MOMENT MAGIC</span>
+    <h1 id="gift-hero-title">A little surprise.<br><em>A lot of love.</em></h1>
+    <p>From birthday mornings to once-in-a-lifetime “I do”s, we plan and deliver thoughtful surprises that make people feel truly celebrated.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn gift-button" href="{% url 'storefront:catalog' %}">Explore our surprises <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+      <a class="btn gift-button-outline" href="{% url 'storefront:contact' %}">Plan something personal</a>
+    </div>
+    <div class="gift-promise"><i class="bi bi-heart-fill" aria-hidden="true"></i> Big feelings, thoughtful details, kind-to-your-budget options.</div>
+  </div>
+  <figure class="gift-hero-art">
+    <img class="gift-hero-poster" src="{% static 'img/gift-craft-header.png' %}" alt="GIFT CRAFT poster featuring surprise packages for birthdays and holidays, with enquiry phone and WhatsApp numbers">
+  </figure>
+</section>
+
+<section class="gift-video-feature" aria-labelledby="gift-video-title">
+  <div>
+    <span class="gift-eyebrow">A LITTLE GIFT CRAFT MOMENT</span>
+    <h2 id="gift-video-title">A closer look at GIFT CRAFT.</h2>
+    <p>Watch our featured video and get a feel for the thoughtful touches behind our surprises.</p>
+  </div>
+  <div class="gift-video-player">
+    <video controls autoplay muted preload="auto" playsinline aria-label="GIFT CRAFT featured video">
+      <source src="{% static 'videos/gift-craft-feature.mp4' %}" type="video/mp4">
+      Your browser does not support video playback.
+      <a href="{% static 'videos/gift-craft-feature.mp4' %}">Download the video</a>.
+    </video>
+  </div>
+</section>
+
+<section class="gift-client-deliveries" aria-labelledby="gift-client-deliveries-title">
+  <div class="gift-intro">
+    <span class="gift-eyebrow">THOUGHTFUL GIFTING, DELIVERED</span>
+    <h2 id="gift-client-deliveries-title">Client deliveries</h2>
+    <p>Watch a few of the client delivery moments shared with us.</p>
+  </div>
+  <div class="gift-catalog-grid" aria-label="Client delivery videos">
+    <article class="gift-catalog-card gift-client-video-card">
+      <span class="gift-eyebrow">CLIENT DELIVERY</span>
+      <h2>Client delivery 01</h2>
+      <div class="gift-video-player">
+        <video controls autoplay muted preload="auto" playsinline aria-label="Client delivery video 1">
+          <source src="{% static 'videos/client-delivery-1.mp4' %}" type="video/mp4">
+          Your browser does not support video playback.
+          <a href="{% static 'videos/client-delivery-1.mp4' %}">Download this client delivery video</a>.
+        </video>
+      </div>
+    </article>
+    <article class="gift-catalog-card gift-client-video-card">
+      <span class="gift-eyebrow">CLIENT DELIVERY</span>
+      <h2>Client delivery 02</h2>
+      <div class="gift-video-player">
+        <video controls autoplay muted preload="auto" playsinline aria-label="Client delivery video 2">
+          <source src="{% static 'videos/client-delivery-2.mp4' %}" type="video/mp4">
+          Your browser does not support video playback.
+          <a href="{% static 'videos/client-delivery-2.mp4' %}">Download this client delivery video</a>.
+        </video>
+      </div>
+    </article>
+    <article class="gift-catalog-card gift-client-video-card">
+      <span class="gift-eyebrow">CLIENT DELIVERY</span>
+      <h2>Client delivery 03</h2>
+      <div class="gift-video-player">
+        <video controls autoplay muted preload="auto" playsinline aria-label="Client delivery video 3">
+          <source src="{% static 'videos/client-delivery-3.mp4' %}" type="video/mp4">
+          Your browser does not support video playback.
+          <a href="{% static 'videos/client-delivery-3.mp4' %}">Download this client delivery video</a>.
+        </video>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% if delivery_gallery_items %}
+<section class="gift-uploaded-deliveries" aria-labelledby="gift-uploaded-deliveries-title">
+  <div class="gift-intro">
+    <span class="gift-eyebrow">MORE THOUGHTFUL MOMENTS</span>
+    <h2 id="gift-uploaded-deliveries-title">Delivered with care.</h2>
+    <p>A look at more packages prepared for our clients.</p>
+  </div>
+  <div class="gift-catalog-grid" aria-label="Published client delivery gallery">
+    {% for item in delivery_gallery_items %}
+    <article class="gift-catalog-card">
+      <span class="gift-eyebrow">CLIENT DELIVERY</span>
+      <h2>{{ item.title }}</h2>
+      {% if item.caption %}<p>{{ item.caption }}</p>{% endif %}
+      <div class="gift-video-player">
+        {% if item.image %}
+        <img class="gift-uploaded-image" src="{{ item.image.url }}" alt="{{ item.title }}">
+        {% else %}
+        <video controls autoplay muted preload="auto" playsinline aria-label="{{ item.title }}">
+          <source src="{{ item.video.url }}">
+          Your browser does not support video playback.
+        </video>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="gift-value-strip" aria-label="What to expect from Gift Craft">
+  <article class="gift-value-item">
+    <span class="gift-value-icon"><i class="bi bi-person-heart" aria-hidden="true"></i></span>
+    <div><h2>Personal to them</h2><p>Share what they love and we’ll shape the idea around the person, not just the occasion.</p></div>
+  </article>
+  <article class="gift-value-item">
+    <span class="gift-value-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span>
+    <div><h2>Guided by your budget</h2><p>Tell us the range you have in mind and we’ll explore suitable package ideas together.</p></div>
+  </article>
+  <article class="gift-value-item">
+    <span class="gift-value-icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+    <div><h2>Delivery details confirmed</h2><p>We’ll check your preferred date and area with you before anything is booked.</p></div>
+  </article>
+</section>
+
+<section class="gift-intro" aria-labelledby="gift-intro-title">
+  <span class="gift-eyebrow">YOUR IDEA, OUR LITTLE BIT OF MAGIC</span>
+  <h2 id="gift-intro-title">Surprises for every reason to celebrate.</h2>
+  <p>Tell us who it’s for and what you have in mind. We’ll help shape a lovely experience around your occasion and budget.</p>
+</section>
+
+<section class="gift-occasion-grid" aria-label="Popular surprise packages">
+  <a class="gift-occasion-card gift-card-birthday" href="{% url 'storefront:contact' %}?occasion=birthday">
+    <span class="gift-card-icon"><i class="bi bi-balloon-heart" aria-hidden="true"></i></span>
+    <span class="gift-card-number">01 / THE BIG DAY</span>
+    <h3>Birthday<br>Surprises</h3>
+    <span class="gift-card-link">Make a birthday unforgettable <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+  </a>
+  <a class="gift-occasion-card gift-card-wedding" href="{% url 'storefront:contact' %}?occasion=wedding">
+    <span class="gift-card-icon"><i class="bi bi-hearts" aria-hidden="true"></i></span>
+    <span class="gift-card-number">02 / FOREVER STARTS</span>
+    <h3>Wedding<br>Surprises</h3>
+    <span class="gift-card-link">Celebrate their love story <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+  </a>
+  <a class="gift-occasion-card gift-card-proposal" href="{% url 'storefront:contact' %}?occasion=proposal">
+    <span class="gift-card-icon"><i class="bi bi-gem" aria-hidden="true"></i></span>
+    <span class="gift-card-number">03 / POP THE QUESTION</span>
+    <h3>Proposal<br>Moments</h3>
+    <span class="gift-card-link">Set the scene for “yes” <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+  </a>
+  <a class="gift-occasion-card gift-card-just-because" href="{% url 'storefront:contact' %}?occasion=care">
+    <span class="gift-card-icon"><i class="bi bi-envelope-heart" aria-hidden="true"></i></span>
+    <span class="gift-card-number">04 / NO REASON NEEDED</span>
+    <h3>Just Because<br>&amp; More</h3>
+    <span class="gift-card-link">Send a little happiness <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+  </a>
+</section>
+
+<section class="gift-more-occasions" aria-labelledby="more-occasions-title">
+  <div>
+    <span class="gift-eyebrow">THERE’S ALWAYS SOMETHING TO CELEBRATE</span>
+    <h2 id="more-occasions-title">And all the lovely moments in between.</h2>
+  </div>
+  <div class="gift-occasion-tags">
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I would like to plan an anniversary surprise. Please share ideas and options for my budget.'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about an anniversary surprise"><i class="bi bi-calendar-heart" aria-hidden="true"></i> Anniversaries</a>
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I am planning a holiday gift. Could you share seasonal package ideas and pricing?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about holiday gifting"><i class="bi bi-gift" aria-hidden="true"></i> Holiday gifting</a>
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I would like to plan a graduation gift. Could you share thoughtful ideas and options for my budget?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about graduation gifts"><i class="bi bi-mortarboard" aria-hidden="true"></i> Graduations</a>
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I am planning a baby shower or new arrival gift. Could you suggest some thoughtful options?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about baby shower gifts"><i class="bi bi-balloon" aria-hidden="true"></i> Baby showers</a>
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I would like to send a get-well-soon gift. Could you help me plan a thoughtful package?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about get-well gifts"><i class="bi bi-flower1" aria-hidden="true"></i> Get well soon</a>
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I am interested in business gifting for clients or employees. Could you share options and quote details?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about business gifting"><i class="bi bi-briefcase-heart" aria-hidden="true"></i> Business gifting</a>
+    <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hi GIFT CRAFT! I have a happy occasion to celebrate. Could you help me plan a thoughtful surprise?'|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Ask GIFT CRAFT on WhatsApp about another occasion"><i class="bi bi-stars" aria-hidden="true"></i> Any happy occasion</a>
+  </div>
+</section>
+
+<section class="gift-cta" aria-labelledby="gift-cta-title">
+  <div class="gift-cta-decoration" aria-hidden="true"><i class="bi bi-stars"></i></div>
+  <div>
+    <span class="gift-eyebrow">LET’S MAKE SOMEONE’S DAY</span>
+    <h2 id="gift-cta-title">Your next “you won’t believe this!” starts here.</h2>
+    <p>See how our simple planning process works, or tell us what you’d like to celebrate.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn gift-button" href="{% url 'storefront:how_it_works' %}">How it works</a>
+    <a class="btn gift-button-outline" href="{% url 'storefront:contact' %}">Plan a surprise <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+  </div>
+</section>
+{% endblock %}
