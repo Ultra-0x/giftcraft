@@ -29,7 +29,7 @@ def _verify_webhook(request):
     token = request.GET.get("hub.verify_token")
     challenge = request.GET.get("hub.challenge")
 
-    if mode == "subscribe" and token == settings.WHATSAPP_VERIFY_TOKEN:
+    if settings.WHATSAPP_VERIFY_TOKEN and mode == "subscribe" and token == settings.WHATSAPP_VERIFY_TOKEN:
         return HttpResponse(challenge)
     return HttpResponseForbidden("Verification failed")
 

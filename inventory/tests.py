@@ -44,7 +44,6 @@ class GiftCraftStorefrontTests(TestCase):
         self.assertContains(response, "Holiday gifting")
         self.assertContains(response, "Business gifting")
         self.assertContains(response, "budget")
-        self.assertNotContains(response, "Darlez")
         self.assertNotContains(response, "Diagnostic testing")
 
     def test_navigation_destinations_are_separate_pages(self):
@@ -201,7 +200,7 @@ class GiftCraftContactFormValidationTests(TestCase):
         self.assertContains(response, "This field is required.", status_code=400)
 
 
-class DarlezSampleSeedDataTests(TestCase):
+class SampleSeedDataTests(TestCase):
     def test_seed_command_adds_equipment_and_fictional_patients(self):
         call_command("seed_demo_data", stdout=StringIO())
 

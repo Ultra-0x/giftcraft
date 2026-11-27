@@ -127,7 +127,7 @@ SAMPLE_EQUIPMENT = [
 
 
 class Command(BaseCommand):
-    help = "Seed Darlez staff, sample diagnostic services, supply products, and fictional patients."
+    help = "Seed sample diagnostic services, supply products, staff, and fictional patients."
 
     def handle(self, *args, **options):
         today = timezone.localdate()
@@ -159,7 +159,7 @@ class Command(BaseCommand):
         created_products = []
         sku_counter = 1
 
-        # Seeded product details and prices are samples, not approved Darlez listings.
+        # Seeded product details and prices are samples, not approved business listings.
         for category_name, items in SERVICE_CATALOG.items():
             for name, price in items:
                 cost = round(price * 0.35)
@@ -169,7 +169,7 @@ class Command(BaseCommand):
                         name=name,
                         category=categories[category_name],
                         supplier=None,
-                        description="Sample data only. Replace with Darlez-approved service details and pricing before production.",
+                        description="Sample data only. Replace with approved service details and pricing before production.",
                         cost_price=cost,
                         selling_price=price,
                         stock_quantity=999,
@@ -186,7 +186,7 @@ class Command(BaseCommand):
                     name=name,
                     category=categories["Diagnostic Equipment"],
                     supplier=supplier,
-                    description="Sample placeholder only. No Darlez model, specifications, image, price, or stock is confirmed.",
+                    description="Sample placeholder only. No model, specifications, image, price, or stock is confirmed.",
                     cost_price=cost,
                     selling_price=price,
                     stock_quantity=stock,
@@ -204,7 +204,7 @@ class Command(BaseCommand):
                     name=name,
                     category=categories[cat],
                     supplier=supplier,
-                    description="Sample data only. Replace with Darlez-approved product details, pricing, and stock before production.",
+                    description="Sample data only. Replace with approved product details, pricing, and stock before production.",
                     cost_price=cost,
                     selling_price=price,
                     stock_quantity=stock,
@@ -225,7 +225,7 @@ class Command(BaseCommand):
         promo, created = Promotion.objects.get_or_create(
             title="Screening Promotion",
             defaults=dict(
-                banner_text="Promotion only - replace with Darlez-approved offer before launch.",
+                banner_text="Promotion only - replace with an approved offer before launch.",
                 discount_percent=20,
                 start_date=today,
                 end_date=today + timedelta(days=7),

@@ -33,10 +33,9 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or "django-insecure-&qyex*(l0#h
 # Defaults to True for local dev; set DJANGO_DEBUG=False in your production .env
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("1", "true", "yes")
 
-# Comma-separated list in production, e.g. ALLOWED_HOSTS=darlez.example.com,www.darlez.example.com
+# Comma-separated list in production, e.g. ALLOWED_HOSTS=example.com,www.example.com
 _allowed_hosts_env = os.environ.get("DJANGO_ALLOWED_HOSTS", "")
 ALLOWED_HOSTS = [
-    "darlez-p5r5odj9z-ultra0x.vercel.app",
     ".vercel.app",
     "localhost",
     "127.0.0.1",
@@ -46,7 +45,6 @@ ALLOWED_HOSTS = [
 # for your real domain in production.
 _csrf_origins_env = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "")
 CSRF_TRUSTED_ORIGINS = [
-    "https://darlez-p5r5odj9z-ultra0x.vercel.app",
     "https://*.vercel.app",
 ]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -184,7 +182,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # Set the real values in a local .env file (see .env.example) — never hardcode them here.
 WHATSAPP_CLOUD_API_TOKEN = os.environ.get("WHATSAPP_CLOUD_API_TOKEN", "")
 WHATSAPP_PHONE_NUMBER_ID = os.environ.get("WHATSAPP_PHONE_NUMBER_ID", "")
-WHATSAPP_VERIFY_TOKEN = os.environ.get("WHATSAPP_VERIFY_TOKEN", "darlez-verify-2026")
+WHATSAPP_VERIFY_TOKEN = os.environ.get("WHATSAPP_VERIFY_TOKEN", "")
 WHATSAPP_API_VERSION = "v20.0"
 BUSINESS_HOURS = "Please contact us to confirm current opening hours"
 SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://yourdomain.com")  # no trailing slash

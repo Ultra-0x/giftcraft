@@ -26,7 +26,7 @@ def remove_sample_prefixes(apps, schema_editor):
         title="Demo Screening Promotion"
     ).update(
         title="Screening Promotion",
-        banner_text="Promotion only - replace with Darlez-approved offer before launch.",
+        banner_text="Promotion only - replace with an approved offer before launch.",
     )
 
     patient_names = {

@@ -5,7 +5,7 @@ from .models import WhatsAppOrder, WhatsAppOrderItem
 
 
 class WhatsAppSupplyOrderMessageTests(TestCase):
-    @override_settings(SITE_NAME="Darlez Medical Diagnostics Laboratory")
+    @override_settings(SITE_NAME="Gift Craft")
     def test_supply_request_includes_facility_and_delivery_address(self):
         category, _ = Category.objects.get_or_create(name="Diagnostic Equipment")
         product = Product.objects.create(
@@ -29,6 +29,6 @@ class WhatsAppSupplyOrderMessageTests(TestCase):
 
         message = order.build_whatsapp_message()
 
-        self.assertIn("New diagnostic or supply request — Darlez Medical Diagnostics Laboratory", message)
+        self.assertIn("New diagnostic or supply request — Gift Craft", message)
         self.assertIn("Customer / facility: Example Medical Centre (09000000000)", message)
         self.assertIn("Address provided: Abuja, Nigeria", message)
