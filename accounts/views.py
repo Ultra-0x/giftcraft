@@ -22,6 +22,37 @@ def login_view(request):
     return render(request, "accounts/login.html")
 
 
+def admin_login_view(request):
+    if request.user.is_authenticated:
+        profile = getattr(request.user, "staff_profile", None)
+        if request.user.is_superuser or (profile is not None and profile.is_admin):
+            return redirect("dashboard:home")
+        logout(request)
+
+    if request.method == "POST":
+        username = request.POST.get("username", "")
+        password = request.POST.get("password", "")
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            profile = getattr(user, "staff_profile", None)
+            if user.is_superuser or (profile is not None and profile.is_admin):
+                login(request, user)
+                return redirect("dashboard:home")
+            messages.error(request, "This account does not have administrator access.")
+        else:
+            messages.error(request, "Invalid username or password.")
+
+    return render(
+        request,
+        "accounts/login.html",
+        {
+            "login_mode": "admin",
+            "login_title": "Administrator sign in",
+            "login_description": "Restricted access for GIFT CRAFT administrators",
+        },
+    )
+
+
 @login_required
 def logout_view(request):
     logout(request)

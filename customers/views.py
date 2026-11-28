@@ -32,11 +32,11 @@ def customer_create(request):
         form = CustomerForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Customer added.")
+            messages.success(request, "Client or recipient added.")
             return redirect("customers:customer_list")
     else:
         form = CustomerForm()
-    return render(request, "customers/customer_form.html", {"form": form, "title": "Add Customer"})
+    return render(request, "customers/customer_form.html", {"form": form, "title": "Add Client or Recipient"})
 
 
 @staff_required
@@ -46,7 +46,7 @@ def customer_edit(request, pk):
         form = CustomerForm(request.POST, instance=customer)
         if form.is_valid():
             form.save()
-            messages.success(request, "Customer updated.")
+            messages.success(request, "Client or recipient updated.")
             return redirect("customers:customer_list")
     else:
         form = CustomerForm(instance=customer)
@@ -58,6 +58,6 @@ def customer_delete(request, pk):
     customer = get_object_or_404(Customer, pk=pk)
     if request.method == "POST":
         customer.delete()
-        messages.success(request, "Customer deleted.")
+        messages.success(request, "Client or recipient deleted.")
         return redirect("customers:customer_list")
     return render(request, "customers/customer_confirm_delete.html", {"customer": customer})

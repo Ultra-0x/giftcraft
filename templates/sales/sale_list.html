@@ -9,14 +9,14 @@
 <div class="card border-0 shadow-sm">
   <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
-      <thead><tr><th>#</th><th>Date</th><th>Attendant</th><th>Patient</th><th>Source</th><th>Payment</th><th>Total</th></tr></thead>
+      <thead><tr><th>#</th><th>Date</th><th>Handled By</th><th>Client / Recipient</th><th>Source</th><th>Payment</th><th>Total</th></tr></thead>
       <tbody>
       {% for sale in sales %}
         <tr>
           <td><a href="{% url 'sales:sale_detail' sale.pk %}">#{{ sale.pk }}</a></td>
           <td class="small text-muted">{{ sale.created_at|date:"d M Y H:i" }}</td>
           <td>{{ sale.cashier.username|default:"—" }}</td>
-          <td>{{ sale.customer.name|default:"Walk-in Patient" }}</td>
+          <td>{{ sale.customer.name|default:"Walk-in Client" }}</td>
           <td>
             {% if sale.source == "whatsapp" %}<span class="badge text-bg-success"><i class="bi bi-whatsapp"></i> WhatsApp</span>
             {% else %}<span class="badge text-bg-secondary">In-store</span>{% endif %}

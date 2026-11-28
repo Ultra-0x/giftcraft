@@ -30,8 +30,8 @@
     <div class="card border-0 shadow-sm p-3">
       <dl class="row mb-0">
         <dt class="col-6">Date</dt><dd class="col-6">{{ sale.created_at|date:"d M Y H:i" }}</dd>
-        <dt class="col-6">Attendant</dt><dd class="col-6">{{ sale.cashier.username|default:"—" }}</dd>
-        <dt class="col-6">Patient</dt><dd class="col-6">{{ sale.customer.name|default:"Walk-in Patient" }}</dd>
+        <dt class="col-6">Handled By</dt><dd class="col-6">{{ sale.cashier.username|default:"—" }}</dd>
+        <dt class="col-6">Client / Recipient</dt><dd class="col-6">{{ sale.customer.name|default:"Walk-in Client" }}</dd>
         <dt class="col-6">Payment</dt><dd class="col-6">{{ sale.get_payment_method_display }}</dd>
         <dt class="col-6">Source</dt><dd class="col-6">{{ sale.get_source_display }}</dd>
       </dl>

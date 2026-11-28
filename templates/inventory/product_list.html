@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% load humanize %}
-{% block title %}Diagnostics & Supplies{% endblock %}
+{% block title %}Packages & Supplies{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-  <h3 class="mb-0">Diagnostics & Supplies</h3>
+  <h3 class="mb-0">Packages & Supplies</h3>
   <div class="d-flex gap-2">
     <a href="{% url 'inventory:category_list' %}" class="btn btn-outline-secondary btn-sm">Categories</a>
     <a href="{% url 'inventory:supplier_list' %}" class="btn btn-outline-secondary btn-sm">Suppliers</a>
-    <a href="{% url 'inventory:product_create' %}" class="btn btn-success btn-sm"><i class="bi bi-plus-lg"></i> Add Test / Supply</a>
+    <a href="{% url 'inventory:product_create' %}" class="btn btn-success btn-sm"><i class="bi bi-plus-lg"></i> Add Package / Supply</a>
   </div>
 </div>
 

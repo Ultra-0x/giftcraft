@@ -21,14 +21,14 @@
   </div>
   <div class="col-6 col-lg-3">
     <div class="card card-kpi p-3">
-      <div class="text-muted small">Pending WhatsApp Requests</div>
+      <div class="text-muted small">Pending Surprise Enquiries</div>
       <div class="fs-4 fw-bold">{{ pending_whatsapp_orders }}</div>
-      <a href="{% url 'orders:whatsapp_order_list' %}" class="small">View orders &rarr;</a>
+      <a href="{% url 'orders:whatsapp_order_list' %}" class="small">View enquiries &rarr;</a>
     </div>
   </div>
   <div class="col-6 col-lg-3">
     <div class="card card-kpi p-3">
-      <div class="text-muted small">Pending Sample Collections</div>
+      <div class="text-muted small">Pending Gift Deliveries</div>
       <div class="fs-4 fw-bold">{{ pending_deliveries }}</div>
       <a href="{% url 'orders:delivery_list' %}" class="small">View deliveries &rarr;</a>
     </div>
@@ -38,7 +38,7 @@
 <div class="row g-3 mb-4">
   <div class="col-6 col-lg-3">
     <div class="card card-kpi p-3">
-      <div class="text-muted small"><i class="bi bi-calendar-check"></i> Pending Bot Appointments</div>
+      <div class="text-muted small"><i class="bi bi-calendar-heart"></i> Pending Surprise Requests</div>
       <div class="fs-4 fw-bold">{{ pending_appointments }}</div>
       <a href="{% url 'whatsapp_bot:appointment_list' %}" class="small">Review &rarr;</a>
     </div>
@@ -57,7 +57,7 @@
     <div class="card card-kpi p-3 border-start border-4 border-danger">
       <div class="d-flex justify-content-between">
         <div>
-          <div class="text-muted small">Low Stock Items</div>
+          <div class="text-muted small">Low Stock Supplies</div>
           <div class="fs-4 fw-bold">{{ low_stock_count }}</div>
         </div>
         <i class="bi bi-box-seam fs-1 text-danger opacity-25"></i>
@@ -69,7 +69,7 @@
     <div class="card card-kpi p-3 border-start border-4 border-warning">
       <div class="d-flex justify-content-between">
         <div>
-          <div class="text-muted small">Expiring Soon (30 days)</div>
+          <div class="text-muted small">Expiring Items (30 days)</div>
           <div class="fs-4 fw-bold">{{ expiring_count }}</div>
         </div>
         <i class="bi bi-hourglass-split fs-1 text-warning opacity-25"></i>
@@ -81,12 +81,12 @@
     <div class="card card-kpi p-3 border-start border-4 border-dark">
       <div class="d-flex justify-content-between">
         <div>
-          <div class="text-muted small">Already Expired</div>
+          <div class="text-muted small">Expired Supplies</div>
           <div class="fs-4 fw-bold">{{ expired_count }}</div>
         </div>
         <i class="bi bi-exclamation-octagon fs-1 opacity-25"></i>
       </div>
-      <a href="{% url 'inventory:alerts' %}" class="small">Remove from shelf &rarr;</a>
+      <a href="{% url 'inventory:alerts' %}" class="small">Review stock &rarr;</a>
     </div>
   </div>
 </div>
@@ -100,13 +100,13 @@
       </div>
       <div class="table-responsive">
         <table class="table mb-0 align-middle">
-          <thead><tr><th>#</th><th>Attendant</th><th>Patient</th><th>Total</th><th>Time</th></tr></thead>
+          <thead><tr><th>#</th><th>Handled By</th><th>Client / Recipient</th><th>Total</th><th>Time</th></tr></thead>
           <tbody>
           {% for sale in recent_sales %}
             <tr>
               <td><a href="{% url 'sales:sale_detail' sale.pk %}">#{{ sale.pk }}</a></td>
               <td>{{ sale.cashier.username|default:"—" }}</td>
-              <td>{{ sale.customer.name|default:"Walk-in Patient" }}</td>
+              <td>{{ sale.customer.name|default:"Walk-in Client" }}</td>
               <td>₦{{ sale.total_amount|floatformat:2|intcomma }}</td>
               <td class="text-muted small">{{ sale.created_at|naturaltime }}</td>
             </tr>
@@ -121,7 +121,7 @@
 
   <div class="col-lg-5">
     <div class="card border-0 shadow-sm mb-3">
-      <div class="card-header bg-white"><strong>⚠️ Needs Restocking</strong></div>
+      <div class="card-header bg-white"><strong>⚠️ Supplies to Restock</strong></div>
       <ul class="list-group list-group-flush">
         {% for p in low_stock_products %}
           <li class="list-group-item d-flex justify-content-between">

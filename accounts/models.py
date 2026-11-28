@@ -11,10 +11,10 @@ class StaffProfile(models.Model):
 
     ROLE_CHOICES = [
         (ROLE_ADMIN, "Administrator"),
-        (ROLE_MANAGER, "Lab Manager"),
-        (ROLE_CASHIER, "Front Desk / Receptionist"),
-        (ROLE_LAB_TECH, "Lab Technician / Phlebotomist"),
-        (ROLE_DELIVERY, "Sample Collection Rider"),
+        (ROLE_MANAGER, "Store Manager"),
+        (ROLE_CASHIER, "Gift Consultant / Sales"),
+        (ROLE_LAB_TECH, "Package Curator"),
+        (ROLE_DELIVERY, "Delivery Coordinator"),
     ]
 
     user = models.OneToOneField(
