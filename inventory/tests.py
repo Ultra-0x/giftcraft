@@ -28,6 +28,31 @@ class GiftCraftStorefrontTests(TestCase):
         self.assertContains(response, "GIFT CRAFT")
         self.assertContains(response, 'src="/static/img/gift-craft-logo.png"', count=2)
         self.assertContains(response, 'src="/static/img/gift-craft-header.png"')
+        self.assertContains(response, 'id="giftPackageCarousel"')
+        self.assertContains(response, 'aria-label="GIFT CRAFT surprise package photos"')
+        self.assertContains(response, 'aria-label="Previous package photo"')
+        self.assertContains(response, 'aria-label="Next package photo"')
+        self.assertContains(response, 'class="carousel-item active"')
+        self.assertEqual(response.content.count(b'aria-roledescription="slide"'), 16)
+        for image_name in (
+            "birthdays/birthday-catering-balloon.webp",
+            "birthdays/birthday-cake-flowers-chocolate.webp",
+            "birthdays/birthday-balloon-celebration.webp",
+            "birthdays/birthday-snack-gift-box.webp",
+            "birthdays/birthday-memory-cake-hamper.webp",
+            "birthdays/birthday-chocolate-gift-box.webp",
+            "birthdays/birthday-cake-treats.webp",
+            "birthdays/birthday-keepsake-hamper.webp",
+            "valentines/valentine-dinner-and-cake.webp",
+            "valentines/valentine-feast-and-cake.webp",
+            "valentines/valentine-balloon-roses.webp",
+            "childbirth-baby-showers/welcome-baby-fruit-hamper.webp",
+            "vacations-getaways/getaway-food-hamper.webp",
+            "weddings-anniversaries/anniversary-room-surprise.png",
+            "weddings-anniversaries/wedding-keepsake-journals.png",
+            "weddings-anniversaries/romantic-gift-hamper.png",
+        ):
+            self.assertContains(response, f'/static/img/{image_name}')
         self.assertContains(response, 'src="/static/videos/gift-craft-feature.mp4"')
         self.assertContains(response, "<video controls autoplay muted")
         self.assertContains(response, 'aria-label="GIFT CRAFT featured video"')

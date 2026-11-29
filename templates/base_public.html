@@ -530,6 +530,13 @@
   .gift-gallery-card img{display:block;width:100%;height:280px;object-fit:cover}
   .gift-gallery-card figcaption{padding:1rem 1.1rem;color:#5e6b83;font-size:.86rem;line-height:1.55}
   .gift-gallery-card figcaption strong{display:block;margin-bottom:.3rem;color:var(--gift-ink);font-family:Georgia,"Times New Roman",serif;font-size:1.2rem}
+  .gift-package-carousel{max-width:900px;margin:0 auto;border:1px solid rgba(23,79,212,.12);border-radius:1.2rem;background:#fff;box-shadow:0 10px 28px rgba(17,32,74,.08);overflow:hidden}
+  .gift-package-carousel figure{margin:0}
+  .gift-package-carousel .carousel-item img{display:block;width:100%;height:clamp(280px,52vw,560px);object-fit:contain;background:#f8faff}
+  .gift-package-carousel figcaption{padding:1rem 1.25rem;color:#5e6b83;text-align:center}
+  .gift-package-carousel figcaption strong{display:block;margin-bottom:.25rem;color:var(--gift-ink);font-family:Georgia,"Times New Roman",serif;font-size:1.2rem}
+  .gift-package-carousel .carousel-control-prev,.gift-package-carousel .carousel-control-next{width:12%}
+  .gift-package-carousel .carousel-control-prev-icon,.gift-package-carousel .carousel-control-next-icon{width:2.5rem;height:2.5rem;border-radius:50%;background-color:rgba(23,79,212,.85);background-size:50%}
   .gift-review-section{margin:3rem 0;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(23,79,212,.12);border-radius:1.2rem;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 10px 28px rgba(17,32,74,.06)}
   .gift-review-heading{max-width:680px;margin:0 auto 1.25rem;text-align:center}
   .gift-review-heading h2{color:var(--gift-ink);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4vw,2.7rem)}
@@ -580,6 +587,7 @@
     .gift-hero{padding:.8rem}
     .gift-hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}
     .gift-hero-copy .btn{width:100%}
+    .gift-package-carousel .carousel-item img{height:clamp(240px,72vw,420px)}
     .gift-video-feature{gap:1rem;margin:2rem 0;padding:1.2rem}
     .gift-video-player video{max-height:560px}
     .gift-intro{margin:3.5rem auto 1.5rem}
@@ -672,6 +680,14 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    var packageCarousel = document.getElementById("giftPackageCarousel");
+    if (packageCarousel && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      bootstrap.Carousel.getOrCreateInstance(packageCarousel, {
+        interval: 5000,
+        pause: "hover",
+        ride: "carousel"
+      });
+    }
     var sections = document.querySelectorAll(".fade-in-section");
     if (!("IntersectionObserver" in window) || sections.length === 0) {
       sections.forEach(function (el) { el.classList.add("is-visible"); });
