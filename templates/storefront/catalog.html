@@ -1,10 +1,120 @@
 {% extends "base_public.html" %}
+{% load static %}
 {% block title %}Surprise packages for every occasion{% endblock %}
 {% block content %}
 <section class="gift-catalog-hero">
   <span class="gift-eyebrow">THE GOOD SURPRISE GUIDE</span>
   <h1>Find a little something<br><em>for their big moment.</em></h1>
   <p>Every GIFT CRAFT surprise starts with your person and your idea. Explore a few ways to make their day, then tell us what you have in mind. We’ll confirm what’s possible and the cost before you decide.</p>
+</section>
+<section class="gift-gallery-section" aria-labelledby="birthday-packages-heading">
+  <div class="gift-gallery-heading">
+    <span class="gift-eyebrow">CELEBRATE THEIR DAY</span>
+    <h2 id="birthday-packages-heading">Birthday Surprise Packages</h2>
+    <p>From thoughtful keepsakes and sweet treats to full birthday surprises, make their day feel truly special.</p>
+  </div>
+  <div class="gift-gallery-grid" aria-labelledby="birthday-packages-heading">
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-catering-balloon.webp' %}" alt="Birthday catering platter presented with a personalised balloon">
+      <figcaption><strong>A birthday feast and a balloon</strong> Share a delicious spread and a personalised message for a memorable birthday.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-cake-flowers-chocolate.webp' %}" alt="Birthday cake with flowers, chocolates and a celebratory drink">
+      <figcaption><strong>Cake, flowers and treats</strong> A classic birthday combination with a beautiful cake and thoughtful extras.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-balloon-celebration.webp' %}" alt="Birthday display with a teddy bear, balloon, cake and gift arrangement">
+      <figcaption><strong>A birthday display to remember</strong> Bring together a cheerful balloon, cake and carefully arranged surprises.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-snack-gift-box.webp' %}" alt="Red birthday gift box filled with snacks and chocolates">
+      <figcaption><strong>A box full of favourite snacks</strong> A colourful treat box curated for someone who loves a little indulgence.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-memory-cake-hamper.webp' %}" alt="Birthday surprise with a photo collage, cake and money bouquet">
+      <figcaption><strong>Memories, cake and a surprise</strong> Pair favourite photos with a birthday cake and a special finishing touch.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-chocolate-gift-box.webp' %}" alt="Pink gift box arranged with assorted chocolate bars">
+      <figcaption><strong>A chocolate lover’s box</strong> A sweet selection of well-loved treats, beautifully arranged and ready to gift.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-cake-treats.webp' %}" alt="Birthday cake and savoury treats arranged in a celebration gift box">
+      <figcaption><strong>Cake and party favourites</strong> Make the celebration extra joyful with cake and delicious treats to share.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/birthdays/birthday-keepsake-hamper.webp' %}" alt="Birthday hamper with cake, keepsakes and carefully selected gifts">
+      <figcaption><strong>A thoughtful birthday hamper</strong> Combine keepsakes, treats and personal touches into one lovely surprise.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="gift-gallery-section" aria-labelledby="valentine-packages-heading">
+  <div class="gift-gallery-heading">
+    <span class="gift-eyebrow">A LITTLE EXTRA LOVE</span>
+    <h2 id="valentine-packages-heading">Valentine Surprise Packages</h2>
+    <p>Celebrate your favourite person with a romantic meal, a sweet treat or a beautiful flower surprise.</p>
+  </div>
+  <div class="gift-gallery-grid">
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/valentines/valentine-dinner-and-cake.webp' %}" alt="Valentine dinner hamper with a celebration cake and romantic treats">
+      <figcaption><strong>A romantic dinner and cake</strong> Share a special meal and a sweet Valentine’s treat together.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/valentines/valentine-feast-and-cake.webp' %}" alt="Valentine's Day feast arranged with cake, snacks and a greeting card">
+      <figcaption><strong>A feast for your favourite person</strong> Make the day memorable with a generous meal and thoughtful extras.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/valentines/valentine-balloon-roses.webp' %}" alt="Valentine balloon filled with heart-shaped balloons above a box of red roses">
+      <figcaption><strong>Roses with a Valentine balloon</strong> Send a beautiful bouquet and a personalised message to say “I love you”.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="gift-gallery-section" aria-labelledby="baby-shower-heading">
+  <div class="gift-gallery-heading">
+    <span class="gift-eyebrow">WELCOME A LITTLE ONE</span>
+    <h2 id="baby-shower-heading">Childbirth &amp; Baby Showers</h2>
+    <p>Celebrate a growing family with thoughtful gifts and a warm welcome for the new arrival.</p>
+  </div>
+  <div class="gift-gallery-grid">
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/childbirth-baby-showers/welcome-baby-fruit-hamper.webp' %}" alt="A fruit and snack hamper wrapped as a thoughtful celebration gift">
+      <figcaption><strong>A fresh welcome hamper</strong> Share a generous collection of fruit and treats with a new parent and family.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="gift-gallery-section" aria-labelledby="getaway-packages-heading">
+  <div class="gift-gallery-heading">
+    <span class="gift-eyebrow">TAKE THE GOOD THINGS WITH YOU</span>
+    <h2 id="getaway-packages-heading">Vacations &amp; Getaways</h2>
+    <p>Make time away feel extra special with a thoughtful hamper for the journey or destination.</p>
+  </div>
+  <div class="gift-gallery-grid">
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/vacations-getaways/getaway-food-hamper.webp' %}" alt="Colourful woven hamper filled with a variety of meals, snacks, fruit and drinks">
+      <figcaption><strong>A hamper for the journey</strong> Pack a getaway with a generous mix of meals, snacks and refreshing treats.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="gift-gallery-section" aria-labelledby="wedding-anniversary-heading">
+  <div class="gift-gallery-heading">
+    <span class="gift-eyebrow">MADE FOR YOUR MOMENT</span>
+    <h2 id="wedding-anniversary-heading">Weddings &amp; Anniversaries</h2>
+    <p>Thoughtful keepsakes, romantic room surprises and beautifully curated gifts to celebrate a love story.</p>
+  </div>
+  <div class="gift-gallery-grid">
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/weddings-anniversaries/anniversary-room-surprise.png' %}" alt="Romantic anniversary bedroom decorated with heart balloons, rose petals and a bouquet">
+      <figcaption><strong>A romantic anniversary surprise</strong>Turn a special evening into a celebration filled with love and thoughtful details.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/weddings-anniversaries/wedding-keepsake-journals.png' %}" alt="Personalised wedding keepsake and memory journals">
+      <figcaption><strong>Personalised wedding keepsakes</strong>Celebrate the couple with meaningful, custom-made pieces they can treasure.</figcaption>
+    </figure>
+    <figure class="gift-gallery-card">
+      <img src="{% static 'img/weddings-anniversaries/romantic-gift-hamper.png' %}" alt="Red gift hamper with roses, keepsakes and carefully selected gifts">
+      <figcaption><strong>A gift hamper made with love</strong>A beautifully presented collection of treats and keepsakes for someone special.</figcaption>
+    </figure>
+  </div>
 </section>
 <section class="gift-catalog-grid" aria-label="Gift Craft surprise packages">
   <article class="gift-catalog-card">

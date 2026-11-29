@@ -105,6 +105,33 @@
 </section>
 {% endif %}
 
+<section class="gift-review-section" aria-labelledby="gift-reviews-title">
+  <div class="gift-review-heading">
+    <span class="gift-eyebrow">KIND WORDS, SHARED BY CLIENTS</span>
+    <h2 id="gift-reviews-title">A little love from our clients.</h2>
+    <p>Every review comes from a customer who chose to share their experience.</p>
+  </div>
+  {% if client_reviews %}
+  <div class="gift-review-grid">
+    {% for review in client_reviews %}
+    <article class="gift-review-card">
+      <div class="gift-review-stars" aria-label="{{ review.rating }} out of 5 stars">
+        {% for star in "12345" %}{% if forloop.counter <= review.rating %}<i class="bi bi-star-fill" aria-hidden="true"></i>{% else %}<i class="bi bi-star" aria-hidden="true"></i>{% endif %}{% endfor %}
+      </div>
+      <blockquote>“{{ review.comment }}”</blockquote>
+      <div class="reviewer-name">{{ review.reviewer_name }}</div>
+      <div class="review-occasion">{{ review.get_occasion_display }}</div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="gift-review-empty">No reviews have been published yet. Be one of the first to share your GIFT CRAFT experience.</div>
+  {% endif %}
+  <div class="gift-review-actions">
+    <a class="btn gift-button" href="{% url 'showcase:review_list' %}">Read reviews &amp; share yours</a>
+  </div>
+</section>
+
 <section class="gift-value-strip" aria-label="What to expect from Gift Craft">
   <article class="gift-value-item">
     <span class="gift-value-icon"><i class="bi bi-person-heart" aria-hidden="true"></i></span>

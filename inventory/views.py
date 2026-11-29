@@ -7,7 +7,7 @@ from urllib.parse import quote
 from accounts.permissions import staff_required, manager_required
 from .forms import ContactRequestForm, ProductForm, CategoryForm, SupplierForm, PromotionForm, RestockForm
 from .models import Product, Category, Supplier, Promotion, StockMovement
-from showcase.models import DeliveryMedia
+from showcase.models import CustomerReview, DeliveryMedia
 
 
 # ---------- Public storefront ----------
@@ -15,8 +15,10 @@ from showcase.models import DeliveryMedia
 
 def storefront_home(request):
     delivery_gallery_items = DeliveryMedia.objects.filter(is_published=True)
+    client_reviews = CustomerReview.objects.filter(is_approved=True)[:3]
     return render(request, "storefront/home.html", {
         "delivery_gallery_items": delivery_gallery_items,
+        "client_reviews": client_reviews,
     })
 
 

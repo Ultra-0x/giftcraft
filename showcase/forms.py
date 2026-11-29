@@ -4,6 +4,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.forms import Textarea
 
+from .models import CustomerReview
+
 
 IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 VIDEO_EXTENSIONS = {"mp4", "webm"}
@@ -53,3 +55,62 @@ class BulkDeliveryMediaUploadForm(forms.Form):
 
         cleaned_data["media_files"] = media_files
         return cleaned_data
+
+
+class CustomerReviewForm(forms.ModelForm):
+    comment = forms.CharField(
+        max_length=1500,
+        widget=Textarea(attrs={"class": "form-control", "rows": 5, "maxlength": 1500}),
+    )
+    rating = forms.TypedChoiceField(
+        choices=[
+            (5, "5 - Loved it"),
+            (4, "4 - Great"),
+            (3, "3 - Good"),
+            (2, "2 - Could be better"),
+            (1, "1 - Disappointed"),
+        ],
+        coerce=int,
+        widget=forms.RadioSelect,
+        label="How would you rate your experience?",
+    )
+    publication_consent = forms.BooleanField(
+        label="I agree that GIFT CRAFT may publish this review on its website.",
+        required=True,
+    )
+    website = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput,
+    )
+
+    class Meta:
+        model = CustomerReview
+        fields = ["reviewer_name", "occasion", "rating", "comment"]
+        widgets = {
+            "reviewer_name": forms.TextInput(
+                attrs={"class": "form-control", "autocomplete": "name"}
+            ),
+            "occasion": forms.Select(attrs={"class": "form-select"}),
+        }
+        labels = {
+            "reviewer_name": "Name to display",
+            "occasion": "What did you celebrate?",
+            "comment": "Your review",
+        }
+        help_texts = {
+            "reviewer_name": "Use the name or first name you would like shown publicly.",
+            "comment": "Share what you liked about your GIFT CRAFT experience (up to 1,500 characters).",
+        }
+
+    def clean_website(self):
+        website = self.cleaned_data["website"]
+        if website:
+            raise forms.ValidationError("Unable to submit this review.")
+        return website
+
+    def save(self, commit=True):
+        review = super().save(commit=False)
+        review.publication_consent = self.cleaned_data["publication_consent"]
+        if commit:
+            review.save()
+        return review

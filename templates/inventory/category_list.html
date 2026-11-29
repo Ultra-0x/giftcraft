@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Categories{% endblock %}
+{% block title %}Gift Categories{% endblock %}
 {% block content %}
-<h3 class="mb-3">Categories</h3>
+<h3 class="mb-3">Gift Categories</h3>
 <div class="row g-3">
   <div class="col-md-7">
     <div class="card border-0 shadow-sm">
@@ -19,7 +19,7 @@
   </div>
   <div class="col-md-5">
     <div class="card border-0 shadow-sm p-3">
-      <strong class="mb-2">Add Category</strong>
+      <strong class="mb-2">Add Gift Category</strong>
       <form method="post">
         {% csrf_token %}
         {% include "_form_fields.html" %}

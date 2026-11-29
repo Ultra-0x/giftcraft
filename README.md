@@ -19,6 +19,8 @@ an order is agreed.
 - The public WhatsApp and phone contacts are set to the numbers shown on the GIFT CRAFT flyer and
   can be overridden with environment variables.
 - Staff can add and publish delivery-gallery photos and videos in Django admin at `/admin/`.
+- Customers can read and submit reviews at `/reviews/`. New reviews require publication consent and
+  remain hidden until an administrator approves them under **Client showcase → Customer reviews**.
 
 The existing staff dashboard, inventory, sales, customer and WhatsApp-bot modules were inherited
 from the previous application and have not been adapted to manage GIFT CRAFT packages. Do not use

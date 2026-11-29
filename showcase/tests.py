@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
-from .models import DeliveryMedia
+from .models import CustomerReview, DeliveryMedia
 
 
 TEST_STORAGES = {
@@ -181,3 +181,106 @@ class PublicDeliveryGalleryTests(TestCase):
         self.assertContains(response, "Graduation delivery")
         self.assertContains(response, "/media/delivery_gallery/videos/graduation.mp4")
         self.assertNotContains(response, "Unpublished delivery")
+
+
+@override_settings(STORAGES=TEST_STORAGES)
+class CustomerReviewTests(TestCase):
+    def test_admin_can_open_the_moderation_list(self):
+        CustomerReview.objects.create(
+            reviewer_name="Pending client",
+            occasion="wedding",
+            rating=5,
+            comment="A lovely surprise.",
+            publication_consent=True,
+        )
+        admin = get_user_model().objects.create_superuser(
+            username="review-admin",
+            email="admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(admin)
+
+        response = self.client.get(reverse("admin:showcase_customerreview_changelist"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Pending client")
+        self.assertContains(response, "is_approved")
+
+    def test_homepage_only_displays_approved_reviews(self):
+        CustomerReview.objects.create(
+            reviewer_name="A happy client",
+            occasion="birthday",
+            rating=5,
+            comment="The surprise was beautifully put together.",
+            publication_consent=True,
+            is_approved=True,
+        )
+        CustomerReview.objects.create(
+            reviewer_name="Pending client",
+            occasion="wedding",
+            rating=4,
+            comment="This review is waiting for approval.",
+            publication_consent=True,
+        )
+
+        response = self.client.get(reverse("storefront:home"))
+
+        self.assertContains(response, "A happy client")
+        self.assertContains(response, "The surprise was beautifully put together.")
+        self.assertNotContains(response, "Pending client")
+        self.assertNotContains(response, "This review is waiting for approval.")
+
+    def test_customer_can_submit_a_review_for_moderation(self):
+        response = self.client.post(
+            reverse("showcase:review_list"),
+            {
+                "reviewer_name": "A happy client",
+                "occasion": "birthday",
+                "rating": "5",
+                "comment": "The package was lovely and delivered with care.",
+                "publication_consent": "on",
+                "website": "",
+            },
+            follow=True,
+        )
+
+        review = CustomerReview.objects.get(reviewer_name="A happy client")
+        self.assertRedirects(response, reverse("showcase:review_list"))
+        self.assertContains(response, "Your review will appear after our team approves it")
+        self.assertFalse(review.is_approved)
+        self.assertTrue(review.publication_consent)
+
+        page = self.client.get(reverse("showcase:review_list"))
+        self.assertNotContains(page, "The package was lovely and delivered with care.")
+
+    def test_review_submission_requires_publication_consent(self):
+        response = self.client.post(
+            reverse("showcase:review_list"),
+            {
+                "reviewer_name": "A happy client",
+                "occasion": "birthday",
+                "rating": "5",
+                "comment": "The package was lovely and delivered with care.",
+                "website": "",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(CustomerReview.objects.count(), 0)
+        self.assertContains(response, "This field is required.")
+
+    def test_review_honeypot_rejects_automated_submission(self):
+        response = self.client.post(
+            reverse("showcase:review_list"),
+            {
+                "reviewer_name": "Spam bot",
+                "occasion": "other",
+                "rating": "5",
+                "comment": "Spam review",
+                "publication_consent": "on",
+                "website": "spam.example",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(CustomerReview.objects.count(), 0)

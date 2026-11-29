@@ -10,7 +10,16 @@ from django.urls import path
 from django.utils.text import capfirst
 
 from .forms import IMAGE_EXTENSIONS, BulkDeliveryMediaUploadForm
-from .models import DeliveryMedia
+from .models import CustomerReview, DeliveryMedia
+
+
+@admin.register(CustomerReview)
+class CustomerReviewAdmin(admin.ModelAdmin):
+    list_display = ("reviewer_name", "occasion", "rating", "is_approved", "created_at")
+    list_filter = ("is_approved", "occasion", "rating")
+    list_editable = ("is_approved",)
+    search_fields = ("reviewer_name", "comment")
+    readonly_fields = ("created_at", "publication_consent")
 
 
 @admin.register(DeliveryMedia)

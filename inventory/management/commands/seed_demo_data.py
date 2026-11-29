@@ -107,15 +107,15 @@ SERVICE_CATALOG = {
 
 REAGENTS_AND_CONSUMABLES = [
     # name, category, cost, price, stock, expiry_days_from_today (None = no expiry)
-    ("Malaria RDT Kit (box of 25)", "Reagents & Kits", 8000, 12000, 3, 20),
-    ("HIV Rapid Test Kit (box of 30)", "Reagents & Kits", 15000, 22000, 2, 10),
-    ("Glucose Test Strips (box)", "Reagents & Kits", 4500, 7000, 15, 200),
-    ("Widal Antigen Reagent Set", "Reagents & Kits", 9000, 13500, 4, 5),
-    ("VDRL Antigen Reagent Set", "Reagents & Kits", 7000, 10500, 3, 15),
-    ("Blood Collection Tubes (EDTA, pack)", "Consumables", 3000, 4500, 40, 400),
-    ("Disposable Syringes (box of 100)", "Consumables", 2500, 3800, 6, None),
-    ("Lab Gloves (box, medium)", "Consumables", 2000, 3200, 25, None),
-    ("Specimen Containers (pack of 50)", "Consumables", 3500, 5000, 8, None),
+    ("Malaria RDT Kit (box of 25)", "Gift Add-ons", 8000, 12000, 3, 20),
+    ("HIV Rapid Test Kit (box of 30)", "Gift Add-ons", 15000, 22000, 2, 10),
+    ("Glucose Test Strips (box)", "Gift Add-ons", 4500, 7000, 15, 200),
+    ("Widal Antigen Reagent Set", "Gift Add-ons", 9000, 13500, 4, 5),
+    ("VDRL Antigen Reagent Set", "Gift Add-ons", 7000, 10500, 3, 15),
+    ("Blood Collection Tubes (EDTA, pack)", "Gift Wrapping & Presentation", 3000, 4500, 40, 400),
+    ("Disposable Syringes (box of 100)", "Gift Wrapping & Presentation", 2500, 3800, 6, None),
+    ("Lab Gloves (box, medium)", "Gift Wrapping & Presentation", 2000, 3200, 25, None),
+    ("Specimen Containers (pack of 50)", "Gift Wrapping & Presentation", 3500, 5000, 8, None),
 ]
 
 SAMPLE_EQUIPMENT = [
@@ -148,7 +148,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS("Created front desk user (username=frontdesk, password=frontdesk12345)"))
 
         all_category_names = list(SERVICE_CATALOG.keys()) + [
-            "Diagnostic Equipment", "Reagents & Kits", "Consumables",
+            "Gift Packages", "Gift Add-ons", "Gift Wrapping & Presentation",
         ]
         categories = {}
         for name in all_category_names:
@@ -184,7 +184,7 @@ class Command(BaseCommand):
                 sku=f"EQ-{equipment_counter:04d}",
                 defaults=dict(
                     name=name,
-                    category=categories["Diagnostic Equipment"],
+                    category=categories["Gift Packages"],
                     supplier=supplier,
                     description="Sample placeholder only. No model, specifications, image, price, or stock is confirmed.",
                     cost_price=cost,

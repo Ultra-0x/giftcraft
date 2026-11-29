@@ -112,7 +112,7 @@ class GiftCraftStorefrontTests(TestCase):
         self.assertTrue(all(urlparse(link).path == "/2348000000000" for link in whatsapp_links))
 
     def test_catalog_lists_gift_occasions_without_exposing_old_inventory(self):
-        category, _ = Category.objects.get_or_create(name="Diagnostic Equipment")
+        category, _ = Category.objects.get_or_create(name="Gift Packages")
         Product.objects.create(
             name="Private inventory item",
             sku="PRIVATE-001",
@@ -128,6 +128,36 @@ class GiftCraftStorefrontTests(TestCase):
         self.assertContains(response, "Festive surprise box")
         self.assertContains(response, "Christmas, Eid, Easter")
         self.assertContains(response, "Corporate gifting")
+        self.assertContains(response, "Weddings &amp; Anniversaries")
+        self.assertContains(response, 'src="/static/img/weddings-anniversaries/anniversary-room-surprise.png"')
+        self.assertContains(response, 'src="/static/img/weddings-anniversaries/wedding-keepsake-journals.png"')
+        self.assertContains(response, 'src="/static/img/weddings-anniversaries/romantic-gift-hamper.png"')
+        self.assertContains(response, "Birthday Surprise Packages")
+        for image_name in (
+            "birthday-catering-balloon.webp",
+            "birthday-cake-flowers-chocolate.webp",
+            "birthday-balloon-celebration.webp",
+            "birthday-snack-gift-box.webp",
+            "birthday-memory-cake-hamper.webp",
+            "birthday-chocolate-gift-box.webp",
+            "birthday-cake-treats.webp",
+            "birthday-keepsake-hamper.webp",
+        ):
+            self.assertContains(response, f'/static/img/birthdays/{image_name}')
+        self.assertContains(response, "Valentine Surprise Packages")
+        for image_name in (
+            "valentine-dinner-and-cake.webp",
+            "valentine-feast-and-cake.webp",
+            "valentine-balloon-roses.webp",
+        ):
+            self.assertContains(response, f'/static/img/valentines/{image_name}')
+        self.assertContains(response, "Childbirth &amp; Baby Showers")
+        self.assertContains(
+            response,
+            '/static/img/childbirth-baby-showers/welcome-baby-fruit-hamper.webp',
+        )
+        self.assertContains(response, "Vacations &amp; Getaways")
+        self.assertContains(response, '/static/img/vacations-getaways/getaway-food-hamper.webp')
         self.assertNotContains(response, "Private inventory item")
         with self.assertRaises(NoReverseMatch):
             reverse("storefront:product_detail", args=[1])
@@ -200,6 +230,24 @@ class GiftCraftContactFormValidationTests(TestCase):
         self.assertContains(response, "This field is required.", status_code=400)
 
 
+class GiftCraftCategoryTests(TestCase):
+    def test_gift_categories_replace_legacy_supply_categories(self):
+        categories = {
+            category.name: category.description
+            for category in Category.objects.all()
+        }
+
+        self.assertIn("Gift Packages", categories)
+        self.assertIn("Gift Add-ons", categories)
+        self.assertIn("Gift Wrapping & Presentation", categories)
+        self.assertTrue(categories["Gift Packages"])
+        self.assertTrue(categories["Gift Add-ons"])
+        self.assertTrue(categories["Gift Wrapping & Presentation"])
+        self.assertNotIn("Consumables", categories)
+        self.assertNotIn("Diagnostic Equipment", categories)
+        self.assertNotIn("Reagents & Kits", categories)
+
+
 class SampleSeedDataTests(TestCase):
     def test_seed_command_adds_equipment_and_fictional_patients(self):
         call_command("seed_demo_data", stdout=StringIO())
@@ -207,7 +255,7 @@ class SampleSeedDataTests(TestCase):
         self.assertTrue(
             Product.objects.filter(
                 name="Automated 3-Part Hematology Analyzer",
-                category__name="Diagnostic Equipment",
+                category__name="Gift Packages",
             ).exists()
         )
         self.assertTrue(Customer.objects.filter(name="Patient One").exists())

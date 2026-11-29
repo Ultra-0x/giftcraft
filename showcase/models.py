@@ -1,5 +1,10 @@
 from django.core.exceptions import ValidationError
-from django.core.validators import FileExtensionValidator
+from django.core.validators import (
+    FileExtensionValidator,
+    MaxLengthValidator,
+    MaxValueValidator,
+    MinValueValidator,
+)
 from django.db import models
 
 
@@ -34,3 +39,33 @@ class DeliveryMedia(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class CustomerReview(models.Model):
+    OCCASION_CHOICES = [
+        ("birthday", "Birthday"),
+        ("wedding", "Wedding"),
+        ("anniversary", "Anniversary"),
+        ("valentine", "Valentine's Day"),
+        ("baby_shower", "Childbirth & Baby Shower"),
+        ("vacation", "Vacation & Getaway"),
+        ("other", "Other"),
+    ]
+
+    reviewer_name = models.CharField(max_length=80)
+    occasion = models.CharField(max_length=20, choices=OCCASION_CHOICES)
+    rating = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)]
+    )
+    comment = models.TextField(validators=[MaxLengthValidator(1500)])
+    publication_consent = models.BooleanField(default=False)
+    is_approved = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Customer review"
+        verbose_name_plural = "Customer reviews"
+
+    def __str__(self):
+        return f"{self.reviewer_name} - {self.get_occasion_display()} ({self.rating}/5)"

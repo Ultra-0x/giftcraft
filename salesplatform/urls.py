@@ -11,6 +11,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', include('salesplatform.storefront_urls')),
+    path('', include('showcase.urls')),
     path('order/', include('orders.urls')),
 
     path('accounts/', include('accounts.urls')),
