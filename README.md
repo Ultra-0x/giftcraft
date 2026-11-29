@@ -53,8 +53,12 @@ Copy `.env.example` to `.env` to review or override the GIFT CRAFT business cont
 - `GIFT_CRAFT_PHONE`: public phone number; defaults to `07031829138`, from the supplied flyer.
 - `GIFT_CRAFT_EMAIL` and `GIFT_CRAFT_ADDRESS`: optional business details.
 
-Also set a production `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, and the correct allowed hosts
-before deployment. Never commit `.env` or expose its contents.
+For production, set a unique `DJANGO_SECRET_KEY` and `DJANGO_DEBUG=False` in your hosting
+environment (for example, Vercel Environment Variables). The app refuses to start in production
+without `DJANGO_SECRET_KEY`. Generate one with
+`python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`.
+Local development generates a temporary key automatically when debug mode is enabled. Never commit
+`.env` or expose its contents.
 
 The hero uses the supplied GIFT CRAFT flyer, and the homepage includes MP4 videos from `static/videos/`.
 Occasion-card photographs are hosted by Unsplash and require an internet connection.
